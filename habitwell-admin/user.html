@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7faf4">
+    <title>HabitWell | Home</title>
+    <link rel="icon" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="user.css">
+</head>
+<body>
+    <main class="app-shell" id="home">
+        <header class="app-header">
+            <span class="header-spacer" aria-hidden="true"></span>
+            <h1>Home</h1>
+            <a class="header-action" href="#profile" aria-label="Profile"><span class="avatar">A</span></a>
+        </header>
+
+        <div class="page-content">
+            <section class="greeting">
+                <div>
+                    <h2>Good Morning, Alex! <span class="greeting-leaf">🌿</span></h2>
+                    <p>Let's make today count.</p>
+                </div>
+                <div class="date-pill"><i data-lucide="calendar-days"></i><span id="today-date">Today</span></div>
+            </section>
+
+            <section class="goal-card">
+                <div class="goal-copy">
+                    <div class="section-kicker"><span class="green-dot"></span> DAILY GOAL</div>
+                    <h3>Today's Progress</h3>
+                    <p id="goal-count">3 of 5 habits completed</p>
+                    <div class="momentum"><i data-lucide="trending-up"></i><span>Almost there! Keep up<br>the momentum.</span></div>
+                </div>
+                <div class="progress-ring" id="goal-ring" role="img" aria-label="60 percent done">
+                    <div class="ring-inner"><b id="goal-percent">60%</b><span>DONE</span></div>
+                </div>
+            </section>
+
+            <section class="streak-card">
+                <div class="streak-icon"><i data-lucide="flame"></i></div>
+                <div class="streak-copy"><div><b>7 Days Streak!</b><span class="on-fire">ON FIRE</span></div><p>Your personal best is 14 days</p></div>
+                <div class="streak-trophy"><i data-lucide="trophy"></i></div>
+            </section>
+
+            <section class="achievement-card" id="achievements">
+                <div class="achievement-top">
+                    <div class="achievement-icon"><i data-lucide="award"></i></div>
+                    <div class="achievement-copy"><span class="section-kicker">ACHIEVEMENTS</span><b>8 of 15 Badges Unlocked</b></div>
+                    <a href="#achievements" class="view-link">View All <i data-lucide="chevron-right"></i></a>
+                </div>
+                <div class="achievement-track"><span></span></div>
+                <div class="achievement-foot"><span>🏆 Next: Consistency Champion</span><span>7/30 days</span></div>
+            </section>
+
+            <section class="habits-section" id="my-habits">
+                <div class="section-title"><h2>Today's Habits <span class="count-pill" id="habits-count">3/5</span></h2><a href="#my-habits" class="view-link">View All <i data-lucide="chevron-right"></i></a></div>
+                <div class="habit-list" id="habit-list"></div>
+            </section>
+
+            <section class="reflection-card">
+                <div class="reflection-kicker"><i data-lucide="quote"></i> MINDFUL REFLECTION</div>
+                <blockquote>“Small steps every day lead to big changes.”</blockquote>
+                <span>— James Clear</span>
+            </section>
+
+            <section class="wellness-card">
+                <div class="wellness-art" aria-hidden="true"><div class="wellness-sun"></div><div class="wellness-book"></div><div class="wellness-plant">✿</div></div>
+                <div class="wellness-copy"><span><i data-lucide="sparkles"></i> Daily Wellness Tip</span><p>Hydrate before your morning caffeine to naturally kickstart metabolic energy flow.</p></div>
+            </section>
+
+            <section class="weekly-card" id="statistics">
+                <div class="weekly-heading"><div><span class="section-kicker">YOUR JOURNEY</span><h2>This Week</h2></div><a href="#statistics" class="view-link">Details <i data-lucide="arrow-up-right"></i></a></div>
+                <div class="weekly-chart" id="weekly-chart" aria-label="Weekly habit completion chart"></div>
+            </section>
+
+            <section class="profile-card" id="profile">
+                <span class="section-kicker">YOUR SPACE</span>
+                <div class="profile-row"><span class="avatar profile-avatar">A</span><div><b>Alex Johnson</b><span>Mindful Explorer · Pro Member</span></div><i data-lucide="chevron-right"></i></div>
+            </section>
+        </div>
+
+        <button class="add-habit-button" id="open-add-habit" type="button" aria-label="Add a new habit"><i data-lucide="plus"></i></button>
+        <nav class="bottom-nav" aria-label="Main navigation">
+            <a class="nav-item active" href="#home" data-nav="home"><span><i data-lucide="house"></i></span><small>Home</small></a>
+            <a class="nav-item" href="#my-habits" data-nav="my-habits"><span><i data-lucide="list-checks"></i></span><small>My Habits</small></a>
+            <a class="nav-item" href="#statistics" data-nav="statistics"><span><i data-lucide="chart-no-axes-column-increasing"></i></span><small>Statistics</small></a>
+            <a class="nav-item" href="#achievements" data-nav="achievements"><span><i data-lucide="trophy"></i></span><small>Achievements</small></a>
+            <a class="nav-item" href="#profile" data-nav="profile"><span><i data-lucide="user-round"></i></span><small>Profile</small></a>
+        </nav>
+    </main>
+
+    <dialog class="habit-dialog" id="habit-dialog">
+        <form id="habit-form">
+            <button class="dialog-close" id="close-dialog" type="button" aria-label="Close"><i data-lucide="x"></i></button>
+            <span class="section-kicker">A NEW ROUTINE</span>
+            <h2>Add New Habit</h2>
+            <p>Small acts, deep roots. Choose one good thing for today.</p>
+            <label for="habit-name">Habit name</label>
+            <input id="habit-name" name="habitName" maxlength="60" placeholder="e.g. Morning walk" required>
+            <label for="habit-category">Category</label>
+            <select id="habit-category" name="category"><option>Health</option><option>Fitness</option><option>Productivity</option><option>Mindfulness</option></select>
+            <button class="save-habit" type="submit">Save Habit <i data-lucide="check"></i></button>
+        </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="user.js"></script>
+</body>
+</html>

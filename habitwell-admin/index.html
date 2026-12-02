@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HabitWell | Admin Dashboard</title>
+
+    <link rel="icon" href="assets/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Tempat menampilkan dashboard -->
+    <div id="root"></div>
+
+    <!-- Modal -->
+    <div id="modal" class="hide"></div>
+
+    <!-- Notifikasi -->
+    <div id="toast" class="hide"></div>
+
+    <!-- Icon -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Konfigurasi database Firebase
+        window.FIREBASE_CONFIG = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+    </script>
+
+    <script>
+        // Data akun administrator
+        window.ADMIN_ACCOUNT = {
+            name: "Admin HabitWell",
+            email: "admin@habitwell.id",
+            password: "Admin2026!"
+        };
+    </script>
+
+    <!-- File utama aplikasi -->
+    <script src="app.js"></script>
+
+</body>
+</html>
