@@ -19,11 +19,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $adminPassword = (string) env('HABITWELL_ADMIN_PASSWORD', '');
+        if (
+            strlen($adminPassword) < 8
+            || ! preg_match('/[a-z]/', $adminPassword)
+            || ! preg_match('/[A-Z]/', $adminPassword)
+            || ! preg_match('/\d/', $adminPassword)
+            || ! preg_match('/[^\w\s]/', $adminPassword)
+        ) {
+            throw new \RuntimeException('Set a strong HABITWELL_ADMIN_PASSWORD in .env before seeding.');
+        }
+
         Admin::query()->updateOrCreate(
             ['email' => strtolower(env('HABITWELL_ADMIN_EMAIL', 'admin@habitwell.id'))],
             [
                 'name' => env('HABITWELL_ADMIN_NAME', 'HabitWell Admin'),
-                'password' => bcrypt(env('HABITWELL_ADMIN_PASSWORD', 'change-this-password')),
+                'password' => bcrypt($adminPassword),
                 'role' => 'Super Admin',
                 'uid' => 'HW-ADM-0089',
                 'since' => '2024-01-15',

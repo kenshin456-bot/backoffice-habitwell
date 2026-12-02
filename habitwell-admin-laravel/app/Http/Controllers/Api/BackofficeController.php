@@ -60,8 +60,12 @@ class BackofficeController extends Controller
 
     private function forDatabase(string $resource, array $data): array
     {
-        if ($resource === 'users' && array_key_exists('status', $data)) {
-            $data['account_status'] = $data['status'] === 'Aktif' ? 'active' : 'suspended';
+        if ($resource === 'users') {
+            unset($data['habits']);
+
+            if (array_key_exists('status', $data)) {
+                $data['account_status'] = $data['status'] === 'Aktif' ? 'active' : 'suspended';
+            }
         }
 
         if (in_array($resource, ['categories', 'achievements'], true) && array_key_exists('desc', $data)) {

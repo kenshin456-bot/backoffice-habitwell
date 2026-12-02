@@ -6,7 +6,7 @@ Laravel backoffice API dan dashboard HabitWell. Server Laragon dari koneksi Heid
 
 1. Pastikan MySQL Laragon aktif dan database `habitwell_admin` tersedia di koneksi HeidiSQL `Habitfinal`.
 2. Jika database belum tersedia, jalankan `database/schema/mysql-schema.sql` di HeidiSQL. Jika database baru dibuat kosong tanpa mengimpor snapshot, migrasi Laravel akan membuat tabelnya.
-3. Periksa konfigurasi koneksi di `.env` (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`). Konfigurasi lokal saat ini memakai `root` tanpa password.
+3. Salin `.env.example` menjadi `.env`, lalu atur koneksi database serta email dan sandi admin unik. Seeder menolak sandi admin yang kosong atau lemah.
 4. Dari folder proyek jalankan:
 
    ```powershell
@@ -15,7 +15,7 @@ Laravel backoffice API dan dashboard HabitWell. Server Laragon dari koneksi Heid
    php artisan serve --host=127.0.0.1 --port=8000
    ```
 
-4. Buka <http://127.0.0.1:8000/habitwell/index.html>.
+5. Buka <http://127.0.0.1:8000/habitwell/index.html>.
 
 `database/schema/mysql-schema.sql` adalah query MySQL lengkap untuk database baru: membuat tabel dan mengisi katalog awal (kategori, pencapaian, dan konten). Jalankan di HeidiSQL hanya satu kali pada database kosong. Setelah import, jalankan `php artisan db:seed --force` untuk membuat akun admin. Jangan import ulang ke database yang sudah berisi tabel/data.
 
@@ -23,12 +23,7 @@ Laravel backoffice API dan dashboard HabitWell. Server Laragon dari koneksi Heid
 
 Seeder memastikan akun admin, 7 kategori, 6 achievement, dan 4 konten contoh tersedia. Snapshot SQL juga berisi katalog awal. Data pengguna, kebiasaan, serta achievement yang sudah diraih sengaja tidak diisi dengan data palsu; data tersebut masuk dari frontoffice.
 
-Kredensial awal di `.env`:
-
-- Email: `admin@habitwell.id`
-- Password: `Admin2026!`
-
-Ubah `HABITWELL_ADMIN_PASSWORD` sebelum deployment. Jangan bagikan atau commit file `.env`.
+Kredensial admin diambil dari `HABITWELL_ADMIN_EMAIL` dan `HABITWELL_ADMIN_PASSWORD` pada `.env`. Gunakan sandi kuat yang unik. Jangan bagikan atau commit file `.env`.
 
 ## API
 

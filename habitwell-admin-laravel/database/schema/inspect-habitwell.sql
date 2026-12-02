@@ -41,12 +41,8 @@ DESCRIBE wellness_steps;
 SHOW TABLES LIKE 'activity_sessions';
 DESCRIBE activity_sessions;
 
--- Paket premium, langganan, dan pembayaran
+-- Paket premium dan langganan
 SHOW TABLES LIKE 'subscription_plans';
 DESCRIBE subscription_plans;
 SHOW TABLES LIKE 'subscriptions';
 DESCRIBE subscriptions;
-SHOW TABLES LIKE 'payment_transactions';
-DESCRIBE payment_transactions;
-SHOW TABLES LIKE 'v_payment_history';
-DESCRIBE v_payment_history;

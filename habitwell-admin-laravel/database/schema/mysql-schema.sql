@@ -267,44 +267,6 @@ CREATE TABLE IF NOT EXISTS `password_reset_tokens` (
   PRIMARY KEY (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
--- DROP TABLE IF EXISTS `payment_transactions`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE IF NOT EXISTS `payment_transactions` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` bigint unsigned NOT NULL,
-  `subscription_id` bigint unsigned DEFAULT NULL,
-  `transaction_code` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `gateway_reference` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `plan_name_snapshot` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `billing_period_snapshot` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `normal_amount` decimal(12,2) DEFAULT NULL,
-  `discount_amount` decimal(12,2) NOT NULL DEFAULT '0.00',
-  `service_fee` decimal(12,2) NOT NULL DEFAULT '0.00',
-  `amount` decimal(12,2) NOT NULL,
-  `currency` char(3) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'IDR',
-  `payment_method` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_channel` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `virtual_account_number` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `payment_instructions` text COLLATE utf8mb4_unicode_ci,
-  `status` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
-  `failure_reason` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `paid_at` timestamp NULL DEFAULT NULL,
-  `expires_at` timestamp NULL DEFAULT NULL,
-  `receipt_url` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `gateway_response` json DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `payment_transactions_transaction_code_unique` (`transaction_code`),
-  KEY `payment_transactions_subscription_id_foreign` (`subscription_id`),
-  KEY `payment_transactions_user_id_created_at_index` (`user_id`,`created_at`),
-  KEY `payment_transactions_status_index` (`status`),
-  KEY `payment_transactions_gateway_reference_index` (`gateway_reference`),
-  CONSTRAINT `payment_transactions_subscription_id_foreign` FOREIGN KEY (`subscription_id`) REFERENCES `subscriptions` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `payment_transactions_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 -- DROP TABLE IF EXISTS `personal_access_tokens`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -489,23 +451,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `completed_habits`,
  1 AS `completion_percent`*/;
 SET character_set_client = @saved_cs_client;
--- DROP TABLE IF EXISTS `v_payment_history`;
-/*!50001 DROP VIEW IF EXISTS `v_payment_history`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `v_payment_history` AS SELECT 
- 1 AS `id`,
- 1 AS `user_id`,
- 1 AS `transaction_code`,
- 1 AS `plan_name_snapshot`,
- 1 AS `amount`,
- 1 AS `currency`,
- 1 AS `payment_method`,
- 1 AS `payment_channel`,
- 1 AS `status`,
- 1 AS `created_at`,
- 1 AS `paid_at`*/;
-SET character_set_client = @saved_cs_client;
 -- DROP TABLE IF EXISTS `wellness_activities`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -556,19 +501,6 @@ CREATE TABLE IF NOT EXISTS `wellness_steps` (
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 SQL SECURITY INVOKER */
 /*!50001 VIEW `v_habit_daily_summary` AS select `h`.`user_id` AS `user_id`,`hl`.`log_date` AS `log_date`,count(0) AS `total_logged_habits`,sum((case when (`hl`.`status` = 'completed') then 1 else 0 end)) AS `completed_habits`,(case when (count(0) = 0) then 0 else round(((100 * sum((case when (`hl`.`status` = 'completed') then 1 else 0 end))) / count(0)),0) end) AS `completion_percent` from (`habits` `h` join `habit_logs` `hl` on((`hl`.`habit_id` = `h`.`id`))) group by `h`.`user_id`,`hl`.`log_date` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-/*!50001 DROP VIEW IF EXISTS `v_payment_history`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_unicode_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 SQL SECURITY INVOKER */
-/*!50001 VIEW `v_payment_history` AS select `payment_transactions`.`id` AS `id`,`payment_transactions`.`user_id` AS `user_id`,`payment_transactions`.`transaction_code` AS `transaction_code`,`payment_transactions`.`plan_name_snapshot` AS `plan_name_snapshot`,`payment_transactions`.`amount` AS `amount`,`payment_transactions`.`currency` AS `currency`,`payment_transactions`.`payment_method` AS `payment_method`,`payment_transactions`.`payment_channel` AS `payment_channel`,`payment_transactions`.`status` AS `status`,`payment_transactions`.`created_at` AS `created_at`,`payment_transactions`.`paid_at` AS `paid_at` from `payment_transactions` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
