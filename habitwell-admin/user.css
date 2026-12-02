@@ -1,0 +1,152 @@
+:root {
+    --forest: #315f49;
+    --deep: #184531;
+    --mint: #b7edc9;
+    --pale: #f7faf4;
+    --soft: #eef4eb;
+    --muted: #748077;
+    --line: #edf1eb;
+    font-family: "DM Sans", sans-serif;
+    color: #202a24;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 15px; }
+body { margin: 0; background: #e9eee7; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+svg.lucide { width: 18px; height: 18px; stroke-width: 2; }
+.app-shell { position: relative; width: min(100%, 414px); min-height: 100vh; margin: 0 auto; padding-bottom: 90px; overflow: hidden; background: var(--pale); box-shadow: 0 0 45px #253c2b16; }
+.app-header { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 62px; padding: 0 20px; border-bottom: 1px solid #f0f3ed; background: rgb(250 252 248 / 94%); backdrop-filter: blur(12px); }
+.app-header h1 { margin: 0; color: var(--deep); font: 800 17px "Manrope", sans-serif; text-align: center; }
+.header-action { position: relative; display: grid; place-items: center; justify-self: end; width: 38px; height: 38px; border: 0; background: transparent; color: #52665a; }
+.header-spacer { width: 38px; }
+.header-action svg { width: 19px; height: 19px; }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid #a7d6b3; border-radius: 50%; background: linear-gradient(145deg, #f3dbc1, #d9b795); color: #5d4434; font: 800 12px "Manrope", sans-serif; }
+.page-content { display: grid; gap: 15px; padding: 15px 20px 20px; }
+.greeting { display: flex; align-items: center; justify-content: space-between; gap: 9px; min-height: 45px; }
+.greeting h2 { margin: 0 0 3px; font: 800 21px/1.2 "Manrope", sans-serif; letter-spacing: -.8px; }
+.greeting-leaf { font-size: 16px; }
+.greeting p { margin: 0; color: #626c64; font-size: 11px; }
+.date-pill { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 99px; background: #edf1e9; color: #47574d; font-size: 9px; font-weight: 600; }
+.date-pill svg { width: 14px; height: 14px; color: var(--forest); }
+.goal-card { display: flex; align-items: center; justify-content: space-between; min-height: 154px; padding: 20px 22px; border: 1px solid #f0f3ee; border-radius: 26px; background: linear-gradient(115deg, #fff 30%, #e8faee 100%); box-shadow: 0 2px 3px #29483108; }
+.goal-copy { min-width: 0; }
+.section-kicker { color: #427253; font-size: 9px; font-weight: 700; letter-spacing: .8px; }
+.green-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--forest); }
+.goal-card h3 { margin: 5px 0 3px; color: var(--deep); font: 800 17px "Manrope", sans-serif; letter-spacing: -.3px; }
+.goal-card p { margin: 0; color: #4b5c51; font-size: 11px; }
+.momentum { display: inline-flex; align-items: center; gap: 7px; margin-top: 15px; padding: 7px 12px; border-radius: 99px; background: #f0f4ed; color: #385e46; font-size: 9px; line-height: 1.25; }
+.momentum svg { width: 14px; height: 14px; }
+.progress-ring { --progress: 60%; display: grid; flex: 0 0 auto; place-items: center; width: 84px; height: 84px; margin-left: 9px; border-radius: 50%; background: conic-gradient(var(--forest) var(--progress), #eaf0e8 var(--progress)); transform: rotate(12deg); }
+.ring-inner { display: grid; place-content: center; width: 68px; height: 68px; border-radius: 50%; background: #f1f8f0; text-align: center; transform: rotate(-12deg); }
+.ring-inner b { color: #1d5038; font: 800 17px "Manrope", sans-serif; }
+.ring-inner span { margin-top: 1px; color: #77907d; font-size: 8px; font-weight: 700; }
+.streak-card { display: flex; align-items: center; gap: 12px; min-height: 77px; padding: 13px 15px; border: 1px solid #f5efd9; border-radius: 17px; background: linear-gradient(100deg, #f8f0d7, #f5f0dc); }
+.streak-icon { display: grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #665022; color: #ffe3a3; }
+.streak-icon svg { width: 22px; height: 22px; fill: #ffe3a3; stroke: #ffe3a3; }
+.streak-copy { flex: 1; min-width: 0; }
+.streak-copy > div { display: flex; align-items: center; gap: 7px; }
+.streak-copy b { font: 800 17px "Manrope", sans-serif; letter-spacing: -.5px; }
+.streak-copy p { margin: 2px 0 0; color: #5e5c4d; font-size: 10px; }
+.on-fire { padding: 3px 7px; border-radius: 99px; background: #c8f1d2; color: #3b7651; font-size: 8px; font-weight: 700; white-space: nowrap; }
+.streak-trophy { display: grid; flex: 0 0 auto; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: white; color: #79642f; }
+.streak-trophy svg { width: 16px; height: 16px; }
+.achievement-card { padding: 17px 16px 13px; border: 1px solid #edf1eb; border-radius: 20px; background: #fff; }
+.achievement-top { display: flex; align-items: center; gap: 10px; }
+.achievement-icon { display: grid; flex: 0 0 auto; place-items: center; width: 33px; height: 33px; border-radius: 10px; background: #bbf0cb; color: #2b6847; }
+.achievement-icon svg { width: 17px; height: 17px; }
+.achievement-copy { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.achievement-copy b { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.view-link { display: inline-flex; align-items: center; gap: 1px; color: #3e704f; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.view-link svg { width: 13px; height: 13px; }
+.achievement-track { height: 7px; margin: 13px 0 9px; overflow: hidden; border-radius: 99px; background: #e8ede6; }
+.achievement-track span { display: block; width: 53.33%; height: 100%; border-radius: inherit; background: var(--forest); }
+.achievement-foot { display: flex; justify-content: space-between; gap: 6px; padding-top: 8px; border-top: 1px solid #edf0ea; color: #536157; font-size: 9px; }
+.achievement-foot span:last-child { color: #416f4e; white-space: nowrap; }
+.habits-section { scroll-margin-top: 73px; }
+.section-title { display: flex; align-items: center; justify-content: space-between; margin: 2px 4px 11px; }
+.section-title h2, .weekly-heading h2 { margin: 0; font: 800 20px "Manrope", sans-serif; letter-spacing: -.6px; }
+.count-pill { display: inline-block; margin-left: 5px; padding: 4px 8px; border-radius: 99px; background: #c8f1d3; color: #39704b; font: 700 9px "DM Sans", sans-serif; vertical-align: 3px; }
+.habit-list { display: grid; gap: 10px; }
+.habit-card { display: flex; align-items: center; gap: 12px; min-height: 81px; padding: 13px 15px; border: 1px solid #f0f2ed; border-radius: 18px; background: #fff; box-shadow: 0 2px 4px #284a3007; }
+.habit-icon { display: grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #eff4ed; color: var(--forest); }
+.habit-icon svg { width: 20px; height: 20px; }
+.habit-info { flex: 1; min-width: 0; }
+.habit-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.habit-category { color: #3d7650; font-size: 8px; font-weight: 700; letter-spacing: .5px; }
+.habit-time { color: #89938b; font-size: 9px; }
+.habit-name { display: block; overflow: hidden; font: 700 14px "Manrope", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.habit-sub { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: #626d64; font-size: 9px; }
+.habit-sub svg { width: 12px; height: 12px; }
+.habit-card.done .habit-name { color: #6f786f; text-decoration: line-through; }
+.habit-toggle { display: grid; flex: 0 0 auto; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #e9eee7; color: transparent; transition: background .2s, transform .2s; }
+.habit-toggle svg { width: 20px; height: 20px; stroke-width: 2.5; }
+.habit-toggle:hover { transform: scale(1.05); }
+.habit-card.done .habit-toggle { background: var(--forest); color: #fff; }
+.reflection-card { display: grid; justify-items: center; min-height: 128px; padding: 19px 16px; border-radius: 20px; background: #f0f4ed; text-align: center; }
+.reflection-kicker { display: flex; align-items: center; gap: 5px; color: #75927d; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.reflection-kicker svg { width: 13px; height: 13px; }
+.reflection-card blockquote { max-width: 290px; margin: 13px 0 6px; color: #244b37; font: italic 600 14px/1.5 "Manrope", sans-serif; }
+.reflection-card > span { color: #607767; font-size: 9px; }
+.wellness-card { display: flex; align-items: center; gap: 13px; min-height: 112px; padding: 14px; border: 1px solid #eff2ed; border-radius: 19px; background: #fff; }
+.wellness-art { position: relative; flex: 0 0 auto; width: 68px; height: 72px; overflow: hidden; border-radius: 13px; background: linear-gradient(145deg, #d6e5d1, #f0e2c6 67%, #c6d6c1); }
+.wellness-sun { position: absolute; top: 10px; right: 10px; width: 21px; height: 21px; border-radius: 50%; background: #f5d992; }
+.wellness-book { position: absolute; bottom: 10px; left: 10px; width: 47px; height: 25px; border: 2px solid #896d4b; border-radius: 3px 3px 7px 7px; background: linear-gradient(90deg, #f8f2e4 48%, #d4dfcb 50%); transform: rotate(-8deg); }
+.wellness-plant { position: absolute; top: 19px; left: 12px; color: #56805b; font-size: 25px; text-shadow: 7px 0 #709463; }
+.wellness-copy { flex: 1; }
+.wellness-copy > span { display: flex; align-items: center; gap: 5px; color: #326342; font-size: 10px; font-weight: 700; }
+.wellness-copy > span svg { width: 13px; height: 13px; }
+.wellness-copy p { margin: 5px 0 0; color: #68746b; font-size: 10px; line-height: 1.45; }
+.weekly-card, .profile-card { padding: 17px; border: 1px solid #edf1eb; border-radius: 19px; background: white; scroll-margin-top: 74px; }
+.weekly-heading { display: flex; align-items: center; justify-content: space-between; }
+.weekly-heading h2 { margin-top: 4px; font-size: 17px; }
+.weekly-chart { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: 12px; height: 116px; margin-top: 17px; }
+.chart-day { display: grid; grid-template-rows: 1fr 13px; justify-items: center; gap: 6px; height: 100%; }
+.chart-bar-wrap { display: flex; align-items: end; width: 100%; height: 100%; }
+.chart-bar { width: 100%; min-height: 7px; border-radius: 12px 12px 5px 5px; background: #b9edc9; }
+.chart-bar.today { background: var(--forest); }
+.chart-day small { color: #78847b; font-size: 8px; }
+.profile-row { display: flex; align-items: center; gap: 11px; margin-top: 12px; padding: 13px; border-radius: 14px; background: #f6f8f4; }
+.profile-avatar { width: 39px; height: 39px; }
+.profile-row > div { display: grid; flex: 1; gap: 4px; }
+.profile-row b { color: #294d38; font: 700 12px "Manrope", sans-serif; }
+.profile-row span:not(.avatar) { color: #7d897f; font-size: 9px; }
+.profile-row > svg { width: 16px; color: #829087; }
+.add-habit-button { position: fixed; right: max(calc((100vw - 414px) / 2 + 23px), 22px); bottom: 80px; z-index: 3; display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--forest); box-shadow: 0 7px 17px #183e2d38; color: white; }
+.add-habit-button svg { width: 25px; height: 25px; }
+.bottom-nav { position: fixed; bottom: 0; left: 50%; z-index: 4; display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 414px); min-height: 68px; padding: 7px 8px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid #eef2ec; background: rgb(250 252 248 / 96%); box-shadow: 0 -7px 24px #29452b08; transform: translateX(-50%); backdrop-filter: blur(12px); }
+.nav-item { display: grid; justify-items: center; align-content: center; gap: 3px; color: #77827a; }
+.nav-item > span { display: grid; place-items: center; width: 47px; height: 31px; border-radius: 99px; }
+.nav-item svg { width: 19px; height: 19px; stroke-width: 2; }
+.nav-item small { font-size: 8px; }
+.nav-item.active { color: #315c44; }
+.nav-item.active > span { background: #c8f1d3; }
+.nav-item.active svg { stroke-width: 2.4; }
+.habit-dialog { width: min(380px, calc(100% - 28px)); padding: 0; border: 0; border-radius: 20px; box-shadow: 0 20px 70px #193b2e45; }
+.habit-dialog::backdrop { background: #182b2180; backdrop-filter: blur(3px); }
+.habit-dialog form { position: relative; display: grid; gap: 9px; padding: 25px; }
+.habit-dialog h2 { margin: 2px 0 0; color: #234a35; font: 800 21px "Manrope", sans-serif; }
+.habit-dialog form > p { margin: 0 0 9px; color: #7c897f; font-size: 11px; line-height: 1.5; }
+.habit-dialog label { margin-top: 5px; color: #55655a; font-size: 10px; font-weight: 700; }
+.habit-dialog input, .habit-dialog select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #e6ece4; border-radius: 10px; outline: 0; background: #fbfcfa; color: #263d2e; font-size: 11px; }
+.habit-dialog input:focus, .habit-dialog select:focus { border-color: #83b28d; box-shadow: 0 0 0 3px #83b28d24; }
+.dialog-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #f0f4ed; color: #5b6d60; }
+.dialog-close svg { width: 15px; height: 15px; }
+.save-habit { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 45px; margin-top: 12px; border: 0; border-radius: 12px; background: var(--deep); color: white; font-size: 11px; font-weight: 700; }
+.save-habit svg { width: 15px; height: 15px; }
+.toast { position: fixed; bottom: 88px; left: 50%; z-index: 7; max-width: calc(100vw - 36px); padding: 11px 15px; border-radius: 11px; background: #214e38; box-shadow: 0 6px 20px #173a2b30; color: white; font-size: 11px; opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 700px) { .app-shell { min-height: 100vh; } }
+@media (max-width: 360px) {
+    .page-content { padding-right: 14px; padding-left: 14px; }
+    .app-header { padding-right: 15px; padding-left: 15px; }
+    .greeting h2 { font-size: 19px; }
+    .date-pill { gap: 4px; padding: 7px; font-size: 8px; }
+    .goal-card { padding-right: 15px; padding-left: 17px; }
+    .progress-ring { width: 76px; height: 76px; }
+    .ring-inner { width: 61px; height: 61px; }
+    .habit-card { gap: 9px; padding-right: 11px; padding-left: 11px; }
+    .habit-name { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

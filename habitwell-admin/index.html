@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HabitWell | Admin Dashboard</title>
+
+    <link rel="icon" href="assets/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Tempat menampilkan dashboard -->
+    <div id="root"></div>
+
+    <!-- Modal -->
+    <div id="modal" class="hide"></div>
+
+    <!-- Notifikasi -->
+    <div id="toast" class="hide"></div>
+
+    <!-- Icon -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        window.HABITWELL_API_URL = "http://127.0.0.1:8000/api";
+    </script>
+
+    <!-- File utama aplikasi -->
+    <script src="app.js"></script>
+
+</body>
+</html>
